@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Userscripts</title>
+  <title>MΛMØT - Userscripts</title>
 
   <style>
     body {
@@ -75,7 +75,7 @@
 </head>
 <body>
 
-<h1>My Userscripts</h1>
+<h1>Copy And Paste Userscripts</h1>
 
 <input type="text" id="search" class="search-box" placeholder="Search scripts...">
 
@@ -83,25 +83,71 @@
 
   <!-- SCRIPT -->
   <div class="script">
-    <div class="title">Auto Clicker</div>
-    <div class="desc">Clicks automatically every second</div>
+    <div class="title">V1.1 Fixed Floating AUTOCLICKER</div>
+    <div class="desc">First version floating autoclicker</div>
     <pre>
-setInterval(() => {
-  document.body.click();
-}, 1000);
+// ==UserScript==
+// @name         V1.1 Fixed Floating AUTOCLICKER
+// @namespace    https://example.com/autoclicker-panel
+// @version      1.1
+// @description  Autoclicker with draggable toggle panel (bug fixed)
+// @match        *://*/*
+// @grant        none
+// ==/UserScript==
+(function(){'use strict';let e=!1,t=10,n=null,o=0,c=0;document.addEventListener("mousemove",e=>{o=e.clientX,c=e.clientY});function l(){let l=prompt("Autoclicker CPS (Under 200 recommended):",t);if(!l||isNaN(l))return void alert("Invalid CPS value.");t=Number(l),e=!0,document.body.style.cursor="crosshair",a.textContent=`Autoclicker: ON (${t} CPS)`,n=setInterval(()=>{let e=document.elementFromPoint(o,c);e&&!r.contains(e)&&e.click()},1e3/t),alert(`Autoclicker activated at ${t} CPS.\nPress Ctrl+E to stop.`)}function d(){e=!1,clearInterval(n),document.body.style.cursor="default",a.textContent="Autoclicker: OFF"}document.addEventListener("keydown",t=>{t.ctrlKey&&"e"===t.key.toLowerCase()&&e&&d()});let r=document.createElement("div");r.style.cssText="position:fixed;top:20px;right:20px;z-index:2147483647;background:#222;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:flex;gap:6px;align-items:center;user-select:none;touch-action:none;cursor:move";let a=document.createElement("button");a.textContent="Autoclicker: OFF";let s=document.createElement("span");s.textContent="✕",s.style.cssText="color:#f66;cursor:pointer;font-weight:bold",r.append(a,s),document.body.appendChild(r),a.addEventListener("click",t=>{t.stopPropagation(),e?d():l()}),s.addEventListener("click",t=>{t.stopPropagation(),d(),r.remove()});let i=!1,u=0,m=0;r.addEventListener("pointerdown",e=>{r.style.right="auto",i=!0,u=e.clientX-r.offsetLeft,m=e.clientY-r.offsetTop,r.setPointerCapture(e.pointerId)}),r.addEventListener("pointermove",e=>{i&&(r.style.left=e.clientX-u+"px",r.style.top=e.clientY-m+"px")}),r.addEventListener("pointerup",()=>i=!1),r.addEventListener("pointercancel",()=>i=!1)})();
     </pre>
     <div class="copied">Copied!</div>
   </div>
 
   <div class="script">
-    <div class="title">Remove Ads</div>
-    <div class="desc">Removes common ads</div>
+    <div class="title">V2.0 OG Floating High CPS AUTOCLICKER</div>
+    <div class="desc">Higher CPS than last version</div>
     <pre>
-document.querySelectorAll('[class*=ad], iframe').forEach(el => el.remove());
+// ==UserScript==
+// @name         V2.0 OG Floating High CPS AUTOCLICKER
+// @namespace    https://example.com/autoclicker
+// @version      2.0
+// @match        *://*/*
+// @grant        none
+// ==/UserScript==
+(function(){'use strict';let e=!1,t=200,n=[],o=0,c=0;document.addEventListener("mousemove",e=>{o=e.clientX,c=e.clientY});function l(e){let t=Math.max(1,1e3/e);return setInterval(()=>{let e=document.elementFromPoint(o,c);e&&!r.contains(e)&&e.click()},t)}function d(){let l=prompt("Autoclicker CPS (200–2000+ allowed):",t);if(!l||isNaN(l))return;t=Number(l),e=!0,document.body.style.cursor="crosshair",a.textContent=`ON (${t})`;let d=Math.min(10,Math.ceil(t/250)),s=t/d;for(let e=0;e<d;e++)n.push(l(s))}function s(){e=!1,n.forEach(clearInterval),n=[],document.body.style.cursor="default",a.textContent="OFF"}document.addEventListener("keydown",t=>{t.ctrlKey&&"e"===t.key.toLowerCase()&&(e?s():d())});let r=document.createElement("div");r.style.cssText="position:fixed;top:20px;right:20px;z-index:2147483647;background:#222;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:flex;gap:6px;align-items:center;user-select:none;cursor:move";let a=document.createElement("button");a.textContent="OFF";let i=document.createElement("span");i.textContent="✕",i.style.cssText="color:#f66;cursor:pointer;font-weight:bold",r.append(a,i),document.body.appendChild(r),a.onclick=t=>{t.stopPropagation(),e?s():d()},i.onclick=t=>{t.stopPropagation(),s(),r.remove()};let u=!1,m=0,p=0;r.onpointerdown=e=>{r.style.right="auto",u=!0,m=e.clientX-r.offsetLeft,p=e.clientY-r.offsetTop,r.setPointerCapture(e.pointerId)},r.onpointermove=e=>{u&&(r.style.left=e.clientX-m+"px",r.style.top=e.clientY-p+"px")},r.onpointerup=()=>u=!1})();
     </pre>
     <div class="copied">Copied!</div>
   </div>
 
+    <div class="script">
+    <div class="title">V3.0 Adaptive Ultra-High CPS Floating AUTOCLICKER</div>
+    <div class="desc">Adaptive, burst and threaded clicks for higher CPS</div>
+    <pre>
+// ==UserScript==
+// @name         V3.0 Adaptive Ultra-High CPS Floating AUTOCLICKER
+// @namespace    https://example.com/autoclicker
+// @version      3.0
+// @match        *://*/*
+// @grant        none
+// ==/UserScript==
+(function(){'use strict';let e=!1,t=200,n=[],o=0,c=0;document.addEventListener("mousemove",e=>{o=e.clientX,c=e.clientY});function l(e,t){let l=Math.max(1,1e3/e);return setInterval(()=>{let e=document.elementFromPoint(o,c);if(!e||r.contains(e))return;for(let n=0;n<t;n++)e.click()},l)}function d(){let d=prompt("Autoclicker CPS (100–5000 allowed):",t);if(!d||isNaN(d))return;t=Number(d),e=!0,document.body.style.cursor="crosshair",a.textContent=`ON (${t})`;let s=1,i=1;t<=250?(s=1,i=1):t<=600?(s=2,i=2):t<=1200?(s=3,i=3):(s=4,i=4);let u=t/s;for(let e=0;e<s;e++)n.push(l(u,i))}function s(){e=!1,n.forEach(clearInterval),n=[],document.body.style.cursor="default",a.textContent="OFF"}document.addEventListener("keydown",t=>{t.ctrlKey&&"e"===t.key.toLowerCase()&&(e?s():d())});let r=document.createElement("div");r.style.cssText="position:fixed;top:20px;right:20px;z-index:2147483647;background:#222;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:flex;gap:6px;align-items:center;user-select:none;cursor:move";let a=document.createElement("button");a.textContent="OFF";let i=document.createElement("span");i.textContent="✕",i.style.cssText="color:#f66;cursor:pointer;font-weight:bold",r.append(a,i),document.body.appendChild(r),a.onclick=t=>{t.stopPropagation(),e?s():d()},i.onclick=t=>{t.stopPropagation(),s(),r.remove()};let u=!1,m=0,p=0;r.onpointerdown=e=>{r.style.right="auto",u=!0,m=e.clientX-r.offsetLeft,p=e.clientY-r.offsetTop,r.setPointerCapture(e.pointerId)},r.onpointermove=e=>{u&&(r.style.left=e.clientX-m+"px",r.style.top=e.clientY-p+"px")},r.onpointerup=()=>u=!1})();
+    </pre>
+    <div class="copied">Copied!</div>
+  </div>
+
+    <div class="script">
+    <div class="title">AEWT (Always-Edit-Webpage-Text)</div>
+    <div class="desc">Toggle editable text on any webpage with a movable button</div>
+    <pre>
+// ==UserScript==
+// @name         AEWT (Always-Edit-Webpage-Text)
+// @namespace    https://example.com/always-edit
+// @version      2.7
+// @description  Toggle editable text on any webpage with a movable button
+// @match        *://*/*
+// @grant        none
+// ==/UserScript==
+(function(){'use strict';let e=!1;function t(t){e=t,document.body.contentEditable=t,document.designMode=t?"on":"off",o.textContent=t?"Edit: ON":"Edit: OFF"}let n=document.createElement("div");n.style.cssText="position:fixed;top:20px;right:20px;z-index:2147483647;background:#222;color:#fff;padding:6px 8px;border-radius:6px;font-size:12px;display:flex;gap:6px;align-items:center;user-select:none;touch-action:none;pointer-events:auto;cursor:move";let o=document.createElement("button");o.textContent="Edit: OFF";let d=document.createElement("span");d.textContent="✕",d.style.cssText="color:#f66;cursor:pointer;font-weight:bold",n.append(o,d),document.body.appendChild(n),o.addEventListener("click",n=>{n.stopPropagation(),t(!e)}),d.addEventListener("click",n=>{n.stopPropagation(),t(!1),n.target.parentElement.remove()});let l=!1,c=0,a=0;n.addEventListener("pointerdown",e=>{n.style.right="auto",l=!0,c=e.clientX-n.offsetLeft,a=e.clientY-n.offsetTop,n.setPointerCapture(e.pointerId)}),n.addEventListener("pointermove",e=>{l&&(n.style.left=e.clientX-c+"px",n.style.top=e.clientY-a+"px")}),n.addEventListener("pointerup",()=>l=!1),n.addEventListener("pointercancel",()=>l=!1)})();
+    </pre>
+    <div class="copied">Copied!</div>
+  </div>
+  
 </div>
 
 <script>
