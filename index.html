@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Userscripts</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .script {
+      background: #1e293b;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+      border: 1px solid transparent;
+    }
+
+    .script:hover {
+      background: #334155;
+      border-color: #38bdf8;
+    }
+
+    .title {
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: #94a3b8;
+      margin-top: 5px;
+    }
+
+    .copied {
+      color: #22c55e;
+      font-size: 13px;
+      margin-top: 8px;
+      display: none;
+    }
+
+    pre {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<h1>My Userscripts</h1>
+
+<div class="container">
+
+  <!-- COPY THIS BLOCK TO ADD MORE SCRIPTS -->
+  <div class="script">
+    <div class="title">Auto Clicker</div>
+    <div class="desc">Clicks automatically every second</div>
+    <pre>
+setInterval(() => {
+  document.body.click();
+}, 1000);
+    </pre>
+    <div class="copied">Copied!</div>
+  </div>
+
+  <div class="script">
+    <div class="title">Remove Ads</div>
+    <div class="desc">Removes common ads</div>
+    <pre>
+document.querySelectorAll('[class*=ad], iframe').forEach(el => el.remove());
+    </pre>
+    <div class="copied">Copied!</div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll(".script").forEach(script => {
+    script.addEventListener("click", async () => {
+      const code = script.querySelector("pre").innerText;
+      const copied = script.querySelector(".copied");
+
+      try {
+        await navigator.clipboard.writeText(code);
+
+        copied.style.display = "block";
+        setTimeout(() => {
+          copied.style.display = "none";
+        }, 1500);
+
+      } catch (err) {
+        alert("Copy failed");
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
