@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>My Userscripts</title>
+  <title>Userscripts</title>
 
   <style>
     body {
@@ -15,7 +15,19 @@
 
     h1 {
       text-align: center;
-      margin-bottom: 30px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      display: block;
+      margin: 0 auto 25px auto;
+      padding: 10px;
+      width: 100%;
+      max-width: 500px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
     }
 
     .container {
@@ -65,9 +77,11 @@
 
 <h1>My Userscripts</h1>
 
-<div class="container">
+<input type="text" id="search" class="search-box" placeholder="Search scripts...">
 
-  <!-- COPY THIS BLOCK TO ADD MORE SCRIPTS -->
+<div class="container" id="scriptContainer">
+
+  <!-- SCRIPT -->
   <div class="script">
     <div class="title">Auto Clicker</div>
     <div class="desc">Clicks automatically every second</div>
@@ -91,7 +105,11 @@ document.querySelectorAll('[class*=ad], iframe').forEach(el => el.remove());
 </div>
 
 <script>
-  document.querySelectorAll(".script").forEach(script => {
+  const scripts = document.querySelectorAll(".script");
+  const search = document.getElementById("search");
+
+  // Copy to clipboard
+  scripts.forEach(script => {
     script.addEventListener("click", async () => {
       const code = script.querySelector("pre").innerText;
       const copied = script.querySelector(".copied");
@@ -104,8 +122,23 @@ document.querySelectorAll('[class*=ad], iframe').forEach(el => el.remove());
           copied.style.display = "none";
         }, 1500);
 
-      } catch (err) {
+      } catch {
         alert("Copy failed");
+      }
+    });
+  });
+
+  // Search filter
+  search.addEventListener("input", () => {
+    const value = search.value.toLowerCase();
+
+    scripts.forEach(script => {
+      const title = script.querySelector(".title").innerText.toLowerCase();
+
+      if (title.includes(value)) {
+        script.style.display = "block";
+      } else {
+        script.style.display = "none";
       }
     });
   });
