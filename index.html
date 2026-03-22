@@ -147,6 +147,24 @@
     </pre>
     <div class="copied">Copied!</div>
   </div>
+
+<div class="script">
+    <div class="title">Unstoppable Slide-Out Notepad)</div>
+    <div class="desc">A note page that stays on top of everything using Shadow DOM and Max Z-Index.</div>
+    <pre>
+// ==UserScript==
+// @name         Unstoppable Slide-Out Notepad
+// @namespace    http://tampermonkey.net/
+// @version      2.0
+// @description  A note page that stays on top of everything using Shadow DOM and Max Z-Index.
+// @author       Gemini
+// @match        *://*/*
+// @grant        none
+// ==/UserScript==
+(()=>{"use strict";const e=document.createElement("div");e.id="gemini-notepad-container",document.documentElement.appendChild(e);const t=e.attachShadow({mode:"open"}),o=document.createElement("style");o.innerHTML=":host{--note-bg:#fff;--note-accent:#4A90E2;--max-z:2147483647}#note-sidebar-trigger{position:fixed;right:0;top:50%;transform:translateY(-50%);width:30px;height:60px;background:var(--note-accent);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:10px 0 0 10px;z-index:var(--max-z);transition:.3s;box-shadow:-2px 0 10px rgba(0,0,0,.2);font-family:sans-serif;user-select:none}#note-sidebar-panel{position:fixed;right:-350px;top:0;width:320px;height:100vh;background:var(--note-bg);box-shadow:-5px 0 25px rgba(0,0,0,.2);z-index:calc(var(--max-z) - 1);transition:right .4s cubic-bezier(.16,1,.3,1);display:flex;flex-direction:column;padding:25px 20px;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}#note-sidebar-panel.open{right:0}h3{margin:0 0 15px;color:#333;font-size:18px;border-bottom:2px solid var(--note-accent)}textarea{flex-grow:1;border:none;resize:none;outline:none;font-size:15px;line-height:1.6;color:#333;background:#f9f9f9;padding:10px;border-radius:5px}.close-btn{position:absolute;top:10px;right:15px;cursor:pointer;font-size:24px;color:#ccc}.close-btn:hover{color:#ff5f56}";const n=document.createElement("div");n.id="note-sidebar-trigger",n.innerHTML="◀";const r=document.createElement("div");r.id="note-sidebar-panel",r.innerHTML='<div class="close-btn">&times;</div><h3>Quick Notes</h3><textarea id="note-area" placeholder="Write something..."></textarea>',t.append(o,n,r);const i=r.querySelector("#note-area"),c=r.querySelector(".close-btn");i.value=localStorage.getItem("gemini_sidebar_note")||"",i.addEventListener("input",()=>localStorage.setItem("gemini_sidebar_note",i.value));const a=()=>{let e=r.classList.toggle("open");n.style.right=e?"320px":"0",n.innerHTML=e?"▶":"◀"};n.onclick=a,c.onclick=a})();
+    </pre>
+    <div class="copied">Copied!</div>
+  </div>
   
 </div>
 
